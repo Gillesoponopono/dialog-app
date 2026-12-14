@@ -1,0 +1,13 @@
+# Dossiers à récupérer automatiquement à chaque démarrage (npm run dev, npm run prep, npm run dossier).
+# Une entrée par ligne ; les lignes qui commencent par # sont ignorées.
+#
+# 1. Lien Dropbox ou Google Drive (dossier ou fichier, Google Docs / Sheets / Slides compris),
+#    partagé en « Toute personne disposant du lien ». Attention : quiconque a le lien peut lire.
+#      https://www.dropbox.com/scl/fo/xxxxxxxx/yyyyyyyy?rlkey=zzzz&dl=0
+#      https://drive.google.com/drive/folders/xxxxxxxxxxxxxxxx
+#
+# 2. Dossier de ce Mac, par exemple synchronisé par l'app Dropbox ou Google Drive :
+#    reste privé, toujours à jour, aucun lien public nécessaire (recommandé pour le confidentiel).
+#      ~/Library/CloudStorage/Dropbox/Clients/Hexalis
+#      ~/Library/CloudStorage/GoogleDrive-vous@exemple.com/Mon Drive/Hexalis
+

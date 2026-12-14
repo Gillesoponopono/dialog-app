@@ -1,0 +1,13 @@
+# Termes rares à mieux reconnaître (un par ligne) : noms propres, produits, sigles.
+# Envoyés à Deepgram (« keyterm prompting ») pour améliorer leur transcription.
+Solvéo
+Hexalis
+Kelvio
+Durand
+Benali
+Résidence Carnot
+Énergéthique Conseil
+GTB
+décret tertiaire
+IPMVP
+ISO 27001

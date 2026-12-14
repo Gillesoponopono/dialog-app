@@ -1,0 +1,9 @@
+node_modules/
+.env
+public/build/
+prep/.cache/
+models/
+sessions/
+.DS_Store
+themes/
+*.before-update

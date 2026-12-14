@@ -1,0 +1,1128 @@
+{
+ "duration": 86.876,
+ "turns": [
+  {
+   "speaker": "eux",
+   "text": "Bonjour, merci d'avoir pris le temps de m'appeler.",
+   "start": 1,
+   "end": 3.592,
+   "words": [
+    {
+     "word": "Bonjour,",
+     "start": 1,
+     "end": 1.457
+    },
+    {
+     "word": "merci",
+     "start": 1.457,
+     "end": 1.762
+    },
+    {
+     "word": "d'avoir",
+     "start": 1.762,
+     "end": 2.169
+    },
+    {
+     "word": "pris",
+     "start": 2.169,
+     "end": 2.423
+    },
+    {
+     "word": "le",
+     "start": 2.423,
+     "end": 2.575
+    },
+    {
+     "word": "temps",
+     "start": 2.575,
+     "end": 2.88
+    },
+    {
+     "word": "de",
+     "start": 2.88,
+     "end": 3.033
+    },
+    {
+     "word": "m'appeler.",
+     "start": 3.033,
+     "end": 3.592
+    }
+   ]
+  },
+  {
+   "speaker": "moi",
+   "text": "Bonjour, merci à vous. Je vous propose de faire le point sur notre proposition pour vos quarante immeubles.",
+   "start": 4.492,
+   "end": 10.344,
+   "words": [
+    {
+     "word": "Bonjour,",
+     "start": 4.492,
+     "end": 4.979
+    },
+    {
+     "word": "merci",
+     "start": 4.979,
+     "end": 5.305
+    },
+    {
+     "word": "à",
+     "start": 5.305,
+     "end": 5.413
+    },
+    {
+     "word": "vous.",
+     "start": 5.413,
+     "end": 5.738
+    },
+    {
+     "word": "Je",
+     "start": 5.738,
+     "end": 5.901
+    },
+    {
+     "word": "vous",
+     "start": 5.901,
+     "end": 6.172
+    },
+    {
+     "word": "propose",
+     "start": 6.172,
+     "end": 6.605
+    },
+    {
+     "word": "de",
+     "start": 6.605,
+     "end": 6.768
+    },
+    {
+     "word": "faire",
+     "start": 6.768,
+     "end": 7.093
+    },
+    {
+     "word": "le",
+     "start": 7.093,
+     "end": 7.255
+    },
+    {
+     "word": "point",
+     "start": 7.255,
+     "end": 7.58
+    },
+    {
+     "word": "sur",
+     "start": 7.58,
+     "end": 7.797
+    },
+    {
+     "word": "notre",
+     "start": 7.797,
+     "end": 8.122
+    },
+    {
+     "word": "proposition",
+     "start": 8.122,
+     "end": 8.772
+    },
+    {
+     "word": "pour",
+     "start": 8.772,
+     "end": 9.043
+    },
+    {
+     "word": "vos",
+     "start": 9.043,
+     "end": 9.26
+    },
+    {
+     "word": "quarante",
+     "start": 9.26,
+     "end": 9.748
+    },
+    {
+     "word": "immeubles.",
+     "start": 9.748,
+     "end": 10.344
+    }
+   ]
+  },
+  {
+   "speaker": "eux",
+   "text": "Alors je vais être direct : votre prix est trop élevé par rapport à notre budget.",
+   "start": 11.244,
+   "end": 15.676,
+   "words": [
+    {
+     "word": "Alors",
+     "start": 11.244,
+     "end": 11.568
+    },
+    {
+     "word": "je",
+     "start": 11.568,
+     "end": 11.73
+    },
+    {
+     "word": "vais",
+     "start": 11.73,
+     "end": 12.001
+    },
+    {
+     "word": "être",
+     "start": 12.001,
+     "end": 12.271
+    },
+    {
+     "word": "direct",
+     "start": 12.271,
+     "end": 12.649
+    },
+    {
+     "word": ":",
+     "start": 12.649,
+     "end": 12.757
+    },
+    {
+     "word": "votre",
+     "start": 12.757,
+     "end": 13.082
+    },
+    {
+     "word": "prix",
+     "start": 13.082,
+     "end": 13.352
+    },
+    {
+     "word": "est",
+     "start": 13.352,
+     "end": 13.568
+    },
+    {
+     "word": "trop",
+     "start": 13.568,
+     "end": 13.838
+    },
+    {
+     "word": "élevé",
+     "start": 13.838,
+     "end": 14.163
+    },
+    {
+     "word": "par",
+     "start": 14.163,
+     "end": 14.379
+    },
+    {
+     "word": "rapport",
+     "start": 14.379,
+     "end": 14.811
+    },
+    {
+     "word": "à",
+     "start": 14.811,
+     "end": 14.92
+    },
+    {
+     "word": "notre",
+     "start": 14.92,
+     "end": 15.244
+    },
+    {
+     "word": "budget.",
+     "start": 15.244,
+     "end": 15.676
+    }
+   ]
+  },
+  {
+   "speaker": "moi",
+   "text": "Je comprends. Regardons ce que cela représente par rapport aux économies attendues.",
+   "start": 18.276,
+   "end": 22.963,
+   "words": [
+    {
+     "word": "Je",
+     "start": 18.276,
+     "end": 18.444
+    },
+    {
+     "word": "comprends.",
+     "start": 18.444,
+     "end": 19.057
+    },
+    {
+     "word": "Regardons",
+     "start": 19.057,
+     "end": 19.615
+    },
+    {
+     "word": "ce",
+     "start": 19.615,
+     "end": 19.783
+    },
+    {
+     "word": "que",
+     "start": 19.783,
+     "end": 20.006
+    },
+    {
+     "word": "cela",
+     "start": 20.006,
+     "end": 20.285
+    },
+    {
+     "word": "représente",
+     "start": 20.285,
+     "end": 20.899
+    },
+    {
+     "word": "par",
+     "start": 20.899,
+     "end": 21.122
+    },
+    {
+     "word": "rapport",
+     "start": 21.122,
+     "end": 21.568
+    },
+    {
+     "word": "aux",
+     "start": 21.568,
+     "end": 21.791
+    },
+    {
+     "word": "économies",
+     "start": 21.791,
+     "end": 22.349
+    },
+    {
+     "word": "attendues.",
+     "start": 22.349,
+     "end": 22.963
+    }
+   ]
+  },
+  {
+   "speaker": "eux",
+   "text": "Surtout que Kelvio nous propose quelque chose de nettement moins cher.",
+   "start": 23.863,
+   "end": 27.016,
+   "words": [
+    {
+     "word": "Surtout",
+     "start": 23.863,
+     "end": 24.218
+    },
+    {
+     "word": "que",
+     "start": 24.218,
+     "end": 24.396
+    },
+    {
+     "word": "Kelvio",
+     "start": 24.396,
+     "end": 24.707
+    },
+    {
+     "word": "nous",
+     "start": 24.707,
+     "end": 24.929
+    },
+    {
+     "word": "propose",
+     "start": 24.929,
+     "end": 25.284
+    },
+    {
+     "word": "quelque",
+     "start": 25.284,
+     "end": 25.639
+    },
+    {
+     "word": "chose",
+     "start": 25.639,
+     "end": 25.906
+    },
+    {
+     "word": "de",
+     "start": 25.906,
+     "end": 26.039
+    },
+    {
+     "word": "nettement",
+     "start": 26.039,
+     "end": 26.483
+    },
+    {
+     "word": "moins",
+     "start": 26.483,
+     "end": 26.749
+    },
+    {
+     "word": "cher.",
+     "start": 26.749,
+     "end": 27.016
+    }
+   ]
+  },
+  {
+   "speaker": "moi",
+   "text": "Leur prix n'inclut pas les capteurs, et ils demandent un engagement de quarante-huit mois.",
+   "start": 29.616,
+   "end": 33.616,
+   "words": [
+    {
+     "word": "Leur",
+     "start": 29.616,
+     "end": 29.836
+    },
+    {
+     "word": "prix",
+     "start": 29.836,
+     "end": 30.055
+    },
+    {
+     "word": "n'inclut",
+     "start": 30.055,
+     "end": 30.451
+    },
+    {
+     "word": "pas",
+     "start": 30.451,
+     "end": 30.627
+    },
+    {
+     "word": "les",
+     "start": 30.627,
+     "end": 30.803
+    },
+    {
+     "word": "capteurs,",
+     "start": 30.803,
+     "end": 31.242
+    },
+    {
+     "word": "et",
+     "start": 31.242,
+     "end": 31.374
+    },
+    {
+     "word": "ils",
+     "start": 31.374,
+     "end": 31.55
+    },
+    {
+     "word": "demandent",
+     "start": 31.55,
+     "end": 31.99
+    },
+    {
+     "word": "un",
+     "start": 31.99,
+     "end": 32.122
+    },
+    {
+     "word": "engagement",
+     "start": 32.122,
+     "end": 32.605
+    },
+    {
+     "word": "de",
+     "start": 32.605,
+     "end": 32.737
+    },
+    {
+     "word": "quarante-huit",
+     "start": 32.737,
+     "end": 33.352
+    },
+    {
+     "word": "mois.",
+     "start": 33.352,
+     "end": 33.616
+    }
+   ]
+  },
+  {
+   "speaker": "eux",
+   "text": "Et franchement, je ne suis pas convaincu par vos vingt et un pour cent d'économies. Ça ressemble à un chiffre de plaquette.",
+   "start": 34.516,
+   "end": 40.671,
+   "words": [
+    {
+     "word": "Et",
+     "start": 34.516,
+     "end": 34.665
+    },
+    {
+     "word": "franchement,",
+     "start": 34.665,
+     "end": 35.31
+    },
+    {
+     "word": "je",
+     "start": 35.31,
+     "end": 35.459
+    },
+    {
+     "word": "ne",
+     "start": 35.459,
+     "end": 35.608
+    },
+    {
+     "word": "suis",
+     "start": 35.608,
+     "end": 35.856
+    },
+    {
+     "word": "pas",
+     "start": 35.856,
+     "end": 36.055
+    },
+    {
+     "word": "convaincu",
+     "start": 36.055,
+     "end": 36.551
+    },
+    {
+     "word": "par",
+     "start": 36.551,
+     "end": 36.75
+    },
+    {
+     "word": "vos",
+     "start": 36.75,
+     "end": 36.948
+    },
+    {
+     "word": "vingt",
+     "start": 36.948,
+     "end": 37.246
+    },
+    {
+     "word": "et",
+     "start": 37.246,
+     "end": 37.395
+    },
+    {
+     "word": "un",
+     "start": 37.395,
+     "end": 37.544
+    },
+    {
+     "word": "pour",
+     "start": 37.544,
+     "end": 37.792
+    },
+    {
+     "word": "cent",
+     "start": 37.792,
+     "end": 38.04
+    },
+    {
+     "word": "d'économies.",
+     "start": 38.04,
+     "end": 38.685
+    },
+    {
+     "word": "Ça",
+     "start": 38.685,
+     "end": 38.834
+    },
+    {
+     "word": "ressemble",
+     "start": 38.834,
+     "end": 39.331
+    },
+    {
+     "word": "à",
+     "start": 39.331,
+     "end": 39.43
+    },
+    {
+     "word": "un",
+     "start": 39.43,
+     "end": 39.579
+    },
+    {
+     "word": "chiffre",
+     "start": 39.579,
+     "end": 39.976
+    },
+    {
+     "word": "de",
+     "start": 39.976,
+     "end": 40.125
+    },
+    {
+     "word": "plaquette.",
+     "start": 40.125,
+     "end": 40.671
+    }
+   ]
+  },
+  {
+   "speaker": "moi",
+   "text": "Ce chiffre vient du pilote mesuré sur votre propre immeuble, la Résidence Carnot.",
+   "start": 43.271,
+   "end": 47.475,
+   "words": [
+    {
+     "word": "Ce",
+     "start": 43.271,
+     "end": 43.425
+    },
+    {
+     "word": "chiffre",
+     "start": 43.425,
+     "end": 43.835
+    },
+    {
+     "word": "vient",
+     "start": 43.835,
+     "end": 44.143
+    },
+    {
+     "word": "du",
+     "start": 44.143,
+     "end": 44.296
+    },
+    {
+     "word": "pilote",
+     "start": 44.296,
+     "end": 44.655
+    },
+    {
+     "word": "mesuré",
+     "start": 44.655,
+     "end": 45.014
+    },
+    {
+     "word": "sur",
+     "start": 45.014,
+     "end": 45.219
+    },
+    {
+     "word": "votre",
+     "start": 45.219,
+     "end": 45.527
+    },
+    {
+     "word": "propre",
+     "start": 45.527,
+     "end": 45.886
+    },
+    {
+     "word": "immeuble,",
+     "start": 45.886,
+     "end": 46.399
+    },
+    {
+     "word": "la",
+     "start": 46.399,
+     "end": 46.552
+    },
+    {
+     "word": "Résidence",
+     "start": 46.552,
+     "end": 47.065
+    },
+    {
+     "word": "Carnot.",
+     "start": 47.065,
+     "end": 47.475
+    }
+   ]
+  },
+  {
+   "speaker": "eux",
+   "text": "Autre sujet : nos données de consommation, elles seraient stockées où exactement ?",
+   "start": 48.375,
+   "end": 52.746,
+   "words": [
+    {
+     "word": "Autre",
+     "start": 48.375,
+     "end": 48.691
+    },
+    {
+     "word": "sujet",
+     "start": 48.691,
+     "end": 49.007
+    },
+    {
+     "word": ":",
+     "start": 49.007,
+     "end": 49.113
+    },
+    {
+     "word": "nos",
+     "start": 49.113,
+     "end": 49.323
+    },
+    {
+     "word": "données",
+     "start": 49.323,
+     "end": 49.744
+    },
+    {
+     "word": "de",
+     "start": 49.744,
+     "end": 49.902
+    },
+    {
+     "word": "consommation,",
+     "start": 49.902,
+     "end": 50.64
+    },
+    {
+     "word": "elles",
+     "start": 50.64,
+     "end": 50.956
+    },
+    {
+     "word": "seraient",
+     "start": 50.956,
+     "end": 51.429
+    },
+    {
+     "word": "stockées",
+     "start": 51.429,
+     "end": 51.903
+    },
+    {
+     "word": "où",
+     "start": 51.903,
+     "end": 52.061
+    },
+    {
+     "word": "exactement",
+     "start": 52.061,
+     "end": 52.641
+    },
+    {
+     "word": "?",
+     "start": 52.641,
+     "end": 52.746
+    }
+   ]
+  },
+  {
+   "speaker": "moi",
+   "text": "En France, dans deux centres de données en région parisienne.",
+   "start": 55.346,
+   "end": 58.408,
+   "words": [
+    {
+     "word": "En",
+     "start": 55.346,
+     "end": 55.494
+    },
+    {
+     "word": "France,",
+     "start": 55.494,
+     "end": 55.889
+    },
+    {
+     "word": "dans",
+     "start": 55.889,
+     "end": 56.136
+    },
+    {
+     "word": "deux",
+     "start": 56.136,
+     "end": 56.383
+    },
+    {
+     "word": "centres",
+     "start": 56.383,
+     "end": 56.778
+    },
+    {
+     "word": "de",
+     "start": 56.778,
+     "end": 56.927
+    },
+    {
+     "word": "données",
+     "start": 56.927,
+     "end": 57.322
+    },
+    {
+     "word": "en",
+     "start": 57.322,
+     "end": 57.47
+    },
+    {
+     "word": "région",
+     "start": 57.47,
+     "end": 57.816
+    },
+    {
+     "word": "parisienne.",
+     "start": 57.816,
+     "end": 58.408
+    }
+   ]
+  },
+  {
+   "speaker": "eux",
+   "text": "D'accord.",
+   "start": 59.308,
+   "end": 59.804,
+   "words": [
+    {
+     "word": "D'accord.",
+     "start": 59.308,
+     "end": 59.804
+    }
+   ]
+  },
+  {
+   "speaker": "eux",
+   "text": "Et il vous faudrait combien de temps pour équiper les quarante sites ?",
+   "start": 60.604,
+   "end": 63.329,
+   "words": [
+    {
+     "word": "Et",
+     "start": 60.604,
+     "end": 60.719
+    },
+    {
+     "word": "il",
+     "start": 60.719,
+     "end": 60.835
+    },
+    {
+     "word": "vous",
+     "start": 60.835,
+     "end": 61.026
+    },
+    {
+     "word": "faudrait",
+     "start": 61.026,
+     "end": 61.372
+    },
+    {
+     "word": "combien",
+     "start": 61.372,
+     "end": 61.679
+    },
+    {
+     "word": "de",
+     "start": 61.679,
+     "end": 61.794
+    },
+    {
+     "word": "temps",
+     "start": 61.794,
+     "end": 62.024
+    },
+    {
+     "word": "pour",
+     "start": 62.024,
+     "end": 62.216
+    },
+    {
+     "word": "équiper",
+     "start": 62.216,
+     "end": 62.523
+    },
+    {
+     "word": "les",
+     "start": 62.523,
+     "end": 62.677
+    },
+    {
+     "word": "quarante",
+     "start": 62.677,
+     "end": 63.022
+    },
+    {
+     "word": "sites",
+     "start": 63.022,
+     "end": 63.252
+    },
+    {
+     "word": "?",
+     "start": 63.252,
+     "end": 63.329
+    }
+   ]
+  },
+  {
+   "speaker": "moi",
+   "text": "Dix semaines au total, avec un premier immeuble opérationnel en trois semaines.",
+   "start": 65.929,
+   "end": 70.015,
+   "words": [
+    {
+     "word": "Dix",
+     "start": 65.929,
+     "end": 66.133
+    },
+    {
+     "word": "semaines",
+     "start": 66.133,
+     "end": 66.593
+    },
+    {
+     "word": "au",
+     "start": 66.593,
+     "end": 66.746
+    },
+    {
+     "word": "total,",
+     "start": 66.746,
+     "end": 67.104
+    },
+    {
+     "word": "avec",
+     "start": 67.104,
+     "end": 67.359
+    },
+    {
+     "word": "un",
+     "start": 67.359,
+     "end": 67.512
+    },
+    {
+     "word": "premier",
+     "start": 67.512,
+     "end": 67.921
+    },
+    {
+     "word": "immeuble",
+     "start": 67.921,
+     "end": 68.381
+    },
+    {
+     "word": "opérationnel",
+     "start": 68.381,
+     "end": 69.045
+    },
+    {
+     "word": "en",
+     "start": 69.045,
+     "end": 69.198
+    },
+    {
+     "word": "trois",
+     "start": 69.198,
+     "end": 69.504
+    },
+    {
+     "word": "semaines.",
+     "start": 69.504,
+     "end": 70.015
+    }
+   ]
+  },
+  {
+   "speaker": "eux",
+   "text": "Vous avez aussi une application mobile pour nos techniciens de maintenance ?",
+   "start": 70.915,
+   "end": 74.298,
+   "words": [
+    {
+     "word": "Vous",
+     "start": 70.915,
+     "end": 71.135
+    },
+    {
+     "word": "avez",
+     "start": 71.135,
+     "end": 71.354
+    },
+    {
+     "word": "aussi",
+     "start": 71.354,
+     "end": 71.618
+    },
+    {
+     "word": "une",
+     "start": 71.618,
+     "end": 71.794
+    },
+    {
+     "word": "application",
+     "start": 71.794,
+     "end": 72.321
+    },
+    {
+     "word": "mobile",
+     "start": 72.321,
+     "end": 72.628
+    },
+    {
+     "word": "pour",
+     "start": 72.628,
+     "end": 72.848
+    },
+    {
+     "word": "nos",
+     "start": 72.848,
+     "end": 73.024
+    },
+    {
+     "word": "techniciens",
+     "start": 73.024,
+     "end": 73.551
+    },
+    {
+     "word": "de",
+     "start": 73.551,
+     "end": 73.683
+    },
+    {
+     "word": "maintenance",
+     "start": 73.683,
+     "end": 74.21
+    },
+    {
+     "word": "?",
+     "start": 74.21,
+     "end": 74.298
+    }
+   ]
+  },
+  {
+   "speaker": "moi",
+   "text": "Je vérifie ce point et je vous réponds par écrit dès demain.",
+   "start": 76.898,
+   "end": 79.518,
+   "words": [
+    {
+     "word": "Je",
+     "start": 76.898,
+     "end": 77.027
+    },
+    {
+     "word": "vérifie",
+     "start": 77.027,
+     "end": 77.37
+    },
+    {
+     "word": "ce",
+     "start": 77.37,
+     "end": 77.499
+    },
+    {
+     "word": "point",
+     "start": 77.499,
+     "end": 77.757
+    },
+    {
+     "word": "et",
+     "start": 77.757,
+     "end": 77.886
+    },
+    {
+     "word": "je",
+     "start": 77.886,
+     "end": 78.015
+    },
+    {
+     "word": "vous",
+     "start": 78.015,
+     "end": 78.23
+    },
+    {
+     "word": "réponds",
+     "start": 78.23,
+     "end": 78.573
+    },
+    {
+     "word": "par",
+     "start": 78.573,
+     "end": 78.745
+    },
+    {
+     "word": "écrit",
+     "start": 78.745,
+     "end": 79.003
+    },
+    {
+     "word": "dès",
+     "start": 79.003,
+     "end": 79.175
+    },
+    {
+     "word": "demain.",
+     "start": 79.175,
+     "end": 79.518
+    }
+   ]
+  },
+  {
+   "speaker": "eux",
+   "text": "Dernière chose : trois ans d'engagement, pour nous c'est beaucoup trop long.",
+   "start": 80.418,
+   "end": 84.276,
+   "words": [
+    {
+     "word": "Dernière",
+     "start": 80.418,
+     "end": 80.869
+    },
+    {
+     "word": "chose",
+     "start": 80.869,
+     "end": 81.17
+    },
+    {
+     "word": ":",
+     "start": 81.17,
+     "end": 81.27
+    },
+    {
+     "word": "trois",
+     "start": 81.27,
+     "end": 81.571
+    },
+    {
+     "word": "ans",
+     "start": 81.571,
+     "end": 81.771
+    },
+    {
+     "word": "d'engagement,",
+     "start": 81.771,
+     "end": 82.473
+    },
+    {
+     "word": "pour",
+     "start": 82.473,
+     "end": 82.723
+    },
+    {
+     "word": "nous",
+     "start": 82.723,
+     "end": 82.974
+    },
+    {
+     "word": "c'est",
+     "start": 82.974,
+     "end": 83.274
+    },
+    {
+     "word": "beaucoup",
+     "start": 83.274,
+     "end": 83.725
+    },
+    {
+     "word": "trop",
+     "start": 83.725,
+     "end": 83.976
+    },
+    {
+     "word": "long.",
+     "start": 83.976,
+     "end": 84.276
+    }
+   ]
+  }
+ ]
+}

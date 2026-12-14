@@ -1,0 +1,188 @@
+# Banque d'arguments (exemple fictif) — à relire et corriger avant chaque appel.
+# Chaque fiche : id, declencheurs (formulations types de l'objection), reponse (1 à 3 phrases
+# que je dis), faits (chiffres, dates, références), source (document du dossier).
+# Après modification, les embeddings sont recalculés automatiquement au démarrage
+# (ou explicitement avec « npm run embed »).
+
+- id: prix-trop-eleve
+  declencheurs:
+    - "c'est trop cher"
+    - "votre prix est trop élevé"
+    - "au-dessus de notre budget"
+    - "hors budget"
+    - "ça coûte trop"
+    - "trop coûteux pour nous"
+    - "too expensive"
+  reponse: "Je comprends. Rapporté aux économies, l'abonnement est remboursé en quatre mois avec une hypothèse prudente à 15 %, et vous gardez une clause de sortie à 12 mois si les économies passent sous 8 %."
+  faits:
+    - texte: "Économies attendues : 576 000 € HT par an, pour un abonnement de 147 840 € HT par an"
+      source: 02-etude-roi-pilote.md
+    - texte: "Retour sur investissement : 4 mois (hypothèse prudente), 7 mois au pire (8 %)"
+      source: 02-etude-roi-pilote.md
+    - texte: "Sortie sans frais à 12 mois si économies < 8 %"
+      source: 01-offre-solveo.md
+  source: 02-etude-roi-pilote.md
+
+- id: concurrent-moins-cher
+  declencheurs:
+    - "Kelvio est moins cher"
+    - "votre concurrent est moins cher"
+    - "on a une offre moins chère"
+    - "un autre fournisseur nous propose moins"
+    - "la concurrence"
+  reponse: "Sur le papier oui, mais chez Kelvio les capteurs sont en plus et l'engagement est de 48 mois. Sur 36 mois, nous coûtons 27 480 € de moins, avec un déploiement plus rapide."
+  faits:
+    - texte: "Coût sur 36 mois : Solvéo 481 520 € HT, Kelvio 509 000 € HT"
+      source: 04-concurrence-kelvio.md
+    - texte: "Kelvio : capteurs à 1 900 € HT par immeuble, engagement 48 mois, sans clause de sortie"
+      source: 04-concurrence-kelvio.md
+    - texte: "Déploiement : 10 semaines contre 16 semaines"
+      source: 04-concurrence-kelvio.md
+  source: 04-concurrence-kelvio.md
+
+- id: doute-economies
+  declencheurs:
+    - "je ne crois pas à ces économies"
+    - "vos chiffres d'économies ne sont pas réalistes"
+    - "quelles garanties sur les résultats"
+    - "c'est un chiffre marketing"
+    - "prouvez-le"
+  reponse: "Ce n'est pas un chiffre commercial : c'est la mesure d'un bureau d'études indépendant sur votre propre immeuble, la Résidence Carnot. Et nous prenons le risque avec vous grâce à la clause de sortie."
+  faits:
+    - texte: "21 % d'économies mesurées sur 6 mois à la Résidence Carnot (mars à août 2026)"
+      source: 02-etude-roi-pilote.md
+    - texte: "Mesure par Énergéthique Conseil, protocole IPMVP option C ; rapport remis le 15 septembre"
+      source: 02-etude-roi-pilote.md
+    - texte: "Projection retenue : 15 %, pas 21 %"
+      source: 02-etude-roi-pilote.md
+  source: 02-etude-roi-pilote.md
+
+- id: securite-donnees
+  declencheurs:
+    - "où sont hébergées les données"
+    - "sécurité des données"
+    - "nos données seront stockées où"
+    - "RGPD"
+    - "cybersécurité"
+    - "certification de sécurité"
+  reponse: "Vos données restent en France, dans deux centres de données en région parisienne, et ne quittent jamais l'Union européenne. Nous sommes certifiés ISO 27001 depuis 2025."
+  faits:
+    - texte: "Hébergement à Paris et Saclay, réplication entre les deux sites"
+      source: 03-securite-conformite.md
+    - texte: "ISO/IEC 27001 depuis mars 2025, renouvelée en mars 2026"
+      source: 03-securite-conformite.md
+    - texte: "Aucune donnée personnelle des occupants : ni caméra ni micro"
+      source: 03-securite-conformite.md
+  source: 03-securite-conformite.md
+
+- id: delai-deploiement
+  declencheurs:
+    - "combien de temps pour déployer"
+    - "délai de mise en place"
+    - "combien de temps pour équiper les sites"
+    - "quand serez-vous opérationnels"
+    - "trop long à installer"
+  reponse: "Dix semaines pour les 40 immeubles, par vagues de huit, sans gêner les occupants. Le premier immeuble est opérationnel trois semaines après la signature."
+  faits:
+    - texte: "10 semaines au total ; premier immeuble en 3 semaines"
+      source: 01-offre-solveo.md
+    - texte: "Chef de projet dédié pendant tout le déploiement"
+      source: 01-offre-solveo.md
+  source: 01-offre-solveo.md
+
+- id: engagement-trop-long
+  declencheurs:
+    - "trois ans c'est trop long"
+    - "on ne veut pas s'engager sur trois ans"
+    - "durée d'engagement"
+    - "comment sortir du contrat"
+    - "clause de résiliation"
+  reponse: "Je comprends la prudence. C'est précisément pour ça que nous avons prévu une sortie sans frais à 12 mois si les économies sont inférieures à 8 % : vous n'êtes engagés au-delà que si ça marche."
+  faits:
+    - texte: "Contrat de 36 mois, sortie sans frais à 12 mois si économies < 8 %"
+      source: 01-offre-solveo.md
+    - texte: "Révision annuelle du prix plafonnée à 3 %"
+      source: 01-offre-solveo.md
+    - texte: "Kelvio : 48 mois, sans clause de sortie"
+      source: 04-concurrence-kelvio.md
+  source: 01-offre-solveo.md
+
+- id: frais-mise-en-service
+  declencheurs:
+    - "frais de mise en service"
+    - "frais d'installation"
+    - "coût de déploiement"
+    - "les 38 000 euros"
+  reponse: "Les 38 000 € couvrent l'installation des capteurs et le raccordement des 40 GTB, passerelles comprises. C'est un point sur lequel nous pouvons discuter si nous avançons ensemble sur les 36 mois."
+  faits:
+    - texte: "Forfait unique de 38 000 € HT pour les 40 immeubles, capteurs et passerelles inclus"
+      source: 01-offre-solveo.md
+  source: 01-offre-solveo.md
+
+- id: decret-tertiaire
+  declencheurs:
+    - "décret tertiaire"
+    - "obligations réglementaires"
+    - "objectifs 2030"
+    - "réglementation énergie"
+  reponse: "Le décret tertiaire vous impose −40 % en 2030 par rapport à 2019, et vous êtes à −11 %. Solvéo vous fait gagner jusqu'à 21 points dès la première année et produit les rapports réglementaires."
+  faits:
+    - texte: "Décret tertiaire : −40 % d'énergie finale en 2030 ; Hexalis à −11 % depuis 2019"
+      source: 05-notes-interlocuteur.txt
+    - texte: "Rapports réglementaires inclus dans la plateforme"
+      source: 01-offre-solveo.md
+  source: 05-notes-interlocuteur.txt
+
+- id: budget-annuel
+  declencheurs:
+    - "notre budget est de 130 000"
+    - "on a 130 000 euros par an"
+    - "le budget alloué"
+    - "budget annuel"
+  reponse: "L'écart avec votre budget est d'environ 18 000 € par an, alors que les économies attendues dépassent 500 000 € par an. Regardons ensemble comment répartir l'effort, par exemple sur la mise en service ou le rythme de paiement."
+  faits:
+    - texte: "Budget annoncé par M. Durand : 130 000 € HT par an (échange du 28 octobre)"
+      source: 05-notes-interlocuteur.txt
+    - texte: "Abonnement proposé : 147 840 € HT par an"
+      source: 01-offre-solveo.md
+  source: 05-notes-interlocuteur.txt
+
+- id: compatibilite-gtb
+  declencheurs:
+    - "compatible avec notre GTB"
+    - "intégration avec nos systèmes"
+    - "nos équipements existants"
+    - "travaux supplémentaires"
+  reponse: "L'audit est fait et validé par Mme Benali : 37 immeubles sur 40 sont compatibles sans travaux, et les 3 autres ont une passerelle déjà incluse dans le prix."
+  faits:
+    - texte: "37 immeubles compatibles sans travaux ; passerelle incluse pour Lyon, Lille et Nantes"
+      source: 01-offre-solveo.md
+    - texte: "Audit de compatibilité validé par Mme Benali le 20 octobre"
+      source: 05-notes-interlocuteur.txt
+  source: 01-offre-solveo.md
+
+- id: report-decision
+  declencheurs:
+    - "ce n'est pas le bon moment"
+    - "on verra l'année prochaine"
+    - "on préfère reporter"
+    - "le budget est gelé"
+  reponse: "Chaque mois de report coûte environ 48 000 € d'économies non réalisées. Votre comité se réunit le 9 décembre : préparons ensemble le dossier pour cette date."
+  faits:
+    - texte: "Économies attendues : 576 000 € HT par an, soit 48 000 € par mois"
+      source: 02-etude-roi-pilote.md
+    - texte: "Comité d'investissement le 9 décembre, clôture budgétaire le 15 décembre"
+      source: 05-notes-interlocuteur.txt
+  source: 05-notes-interlocuteur.txt
+
+- id: geste-commercial
+  declencheurs:
+    - "faites un effort sur le prix"
+    - "un geste commercial"
+    - "quelle remise pouvez-vous faire"
+    - "baisser votre prix"
+  reponse: "Nous avons déjà appliqué 12 % de remise volume. Si nous signons avant votre comité du 9 décembre, je peux regarder un geste sur la mise en service plutôt que sur l'abonnement."
+  faits:
+    - texte: "Remise volume déjà incluse : 12 % (3 696 € au lieu de 4 200 € par immeuble)"
+      source: 01-offre-solveo.md
+  source: 01-offre-solveo.md

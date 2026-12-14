@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dialog</title>
+    <!-- Icône de l'onglet : 🔮 (emoji dans un SVG, pas de fichier image). -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='.9em' font-size='90' text-anchor='middle'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E" />
+    <!-- Polices (Archivo, Spline Sans, IBM Plex Mono) ; à défaut, polices du système. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Spline+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <!-- Gauche : notes internes (faits à citer, notes et documents du sujet, lecture d'un document). -->
+      <aside class="side notes" aria-label="Internal notes">
+        <div id="notes-main">
+          <h2 class="col-title">Internal notes</h2>
+          <div id="notes-live" class="notes-live"></div>
+          <section class="notes-theme">
+            <h3>Topic notes <button type="button" class="link" data-edit-notes title="Edit the notes of this topic">Edit</button></h3>
+            <div id="notes-context" class="notes-context"></div>
+            <h3>Documents <span id="notes-docs-count" class="count"></span></h3>
+            <ul id="notes-docs" class="notes-docs"></ul>
+          </section>
+        </div>
+        <section id="doc-reader" class="doc-reader" hidden>
+          <div class="doc-head">
+            <button type="button" id="doc-back" class="link" title="Back to the notes (Esc)">← Notes</button>
+            <span id="doc-pos" class="count"></span>
+          </div>
+          <h3 id="doc-title" class="doc-title"></h3>
+          <div id="doc-digest" class="doc-digest" hidden>
+            <div class="doc-label">Key points · what Claude reads</div>
+            <div id="doc-digest-text" class="doc-text"></div>
+          </div>
+          <div id="doc-full-label" class="doc-label" hidden>Full text · searched for passages during the call</div>
+          <div id="doc-text" class="doc-text"></div>
+        </section>
+      </aside>
+
+      <!-- Centre : tout en haut, l'image de Meet entre les réglages (à gauche) et les commandes de l'appel
+           (à droite), au plus près de la caméra ; juste dessous la réponse à dire et le fil des réponses ;
+           la transcription en bas. -->
+      <section class="stage" aria-label="Call">
+        <div class="stage-top">
+          <section class="bar bar-left" aria-label="Call settings">
+            <div class="bar-row">
+              <div class="brand"><span class="dot"></span>Dialog</div>
+              <div id="live" class="live off">● Stopped</div>
+            </div>
+            <button id="btn-theme" class="theme-btn" title="Choose the topic of the call (T)"><span id="theme-name">Topic…</span> <span class="caret">▾</span></button>
+            <button id="btn-role" class="role-btn" title="Your role in the call (R)"><span id="role-name">Not specified</span> <span class="caret">▾</span></button>
+            <div class="meters" title="Audio level received">
+              <span>Me</span><div class="vu moi" id="vu-moi"></div>
+              <span>Them</span><div class="vu eux" id="vu-eux"></div>
+            </div>
+            <div id="engines" class="engines"></div>
+            <div id="warnings" class="warnings"></div>
+          </section>
+          <figure id="meet" class="meet" aria-label="Google Meet tab video" hidden>
+            <video id="meet-video" autoplay muted playsinline></video>
+            <figcaption>
+              <span title="To speak, mute or chat, go to the Meet tab.">Meet · video only</span>
+              <button type="button" id="meet-hide" title="Hide the Meet video (M)">Hide</button>
+            </figcaption>
+          </figure>
+          <div class="meet-empty">The Meet video shows here during the call.<br />M: show / hide</div>
+          <section class="bar bar-right" aria-label="Call controls">
+            <div class="actions">
+              <button id="btn-start" class="primary">Start call</button>
+              <button id="btn-replay">Test mode</button>
+              <button id="btn-pause" disabled>Pause</button>
+              <button id="btn-stop" disabled>Stop</button>
+            </div>
+            <label class="check" title="Saves the transcript and the suggestions of the call in the sessions/ folder of Dialog. At the end of the call, Dialog tells you where."><input type="checkbox" id="chk-save" /> Save the call</label>
+            <button id="btn-download" class="download" disabled title="Downloads the full transcript of the call as a text file (.txt), which opens in Word, Pages or Google Docs. Available until the next call.">Download transcript</button>
+          </section>
+        </div>
+        <section id="now" class="now" aria-live="polite" aria-label="Answer to say">
+          <p class="now-empty"><span class="eyebrow">Dialog · live call assistant</span> The answer to say will appear here, during the call.</p>
+        </section>
+        <section id="answers" class="answers" aria-label="Answers and comments during the call"></section>
+        <section id="transcript" class="transcript" aria-label="Transcript"></section>
+      </section>
+
+      <!-- Droite : les questions à poser, cochées automatiquement quand vous les posez. -->
+      <aside class="side questions" aria-label="Questions to ask">
+        <h2 class="col-title">Questions to ask</h2>
+        <ol id="questions-list" class="questions-list"></ol>
+        <p id="questions-empty" class="col-empty">Questions to ask will appear here during the call. They are ticked automatically once you ask them; you can also tick them yourself.</p>
+      </aside>
+
+      <!-- En bas à droite : coût de l'appel et latence (clic ou D : le détail). -->
+      <aside class="meter" aria-label="Cost and latency">
+        <button type="button" id="meter-btn" class="meter-btn" title="Latency and token details (D)">
+          <span class="meter-cell">
+            <span class="meter-label">Call cost</span>
+            <b id="meter-cost">$0.00</b>
+            <small id="meter-tokens">no tokens yet</small>
+          </span>
+          <span class="meter-cell">
+            <span class="meter-label">AI latency</span>
+            <b id="meter-lat">—</b>
+            <small id="meter-lat-sub">end of sentence → 1st word</small>
+          </span>
+        </button>
+      </aside>
+    </main>
+
+    <footer>
+      <span><kbd>Space</kbd> pause</span>
+      <span><kbd>X</kbd> clear</span>
+      <span><kbd>F</kbd> full screen</span>
+      <span><kbd>T</kbd> topic</span>
+      <span><kbd>R</kbd> role</span>
+      <span><kbd>D</kbd> details</span>
+      <span><kbd>M</kbd> Meet video</span>
+      <span class="legal">Transcript kept in memory only, unless “Save the call” is ticked.</span>
+    </footer>
+
+    <div id="hud" class="hud" hidden></div>
+    <div id="toast" class="toast"></div>
+    <div id="notice" class="notice" role="status" hidden>
+      <div id="notice-text" class="notice-text"></div>
+      <button type="button" id="notice-open">Open folder</button>
+      <button type="button" id="notice-close" class="icon" title="Close">✕</button>
+    </div>
+
+    <dialog id="consent">
+      <form method="dialog">
+        <h2>Before you start</h2>
+        <p class="consent-theme">Topic: <b id="consent-theme-name">…</b> <button type="button" data-open-themes>Change</button></p>
+        <p class="consent-theme">Your role: <b class="role-label">…</b> <button type="button" data-open-role>Change</button></p>
+        <p>
+          Make sure recording or transcribing this call is allowed, and that participants are informed if the law or the
+          meeting's rules require it.
+        </p>
+        <p class="hint">
+          Chrome will then ask for the microphone, then for the tab to share: pick the <b>Google Meet</b> tab and tick
+          <b>“Also share tab audio”</b>. Dialog stays in front and shows the Meet video at the top, in the middle (press
+          <b>M</b> to hide it).
+        </p>
+        <menu>
+          <button value="cancel">Cancel</button>
+          <button value="ok" class="primary">Checked, start</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="replay-dialog">
+      <form method="dialog">
+        <h2>Test mode: replay a recording</h2>
+        <p class="hint">The recording is played as if it came from the Meet tab (“Them”). Latencies show with <kbd>D</kbd>. The demo recording goes with the “Démo Solvéo” topic.</p>
+        <label>Demo recording (samples/) <select id="replay-select"></select></label>
+        <label>…or your own audio file <input type="file" id="replay-file" accept="audio/*" /></label>
+        <label class="check"><input type="checkbox" id="replay-mic" /> Use my microphone for “Me” (own file)</label>
+        <menu>
+          <button value="cancel">Cancel</button>
+          <button value="ok" class="primary">Replay</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="themes-dialog" class="themes-dialog">
+      <div class="themes-head">
+        <h2>Topic of the call</h2>
+        <button type="button" class="icon" data-close title="Close">✕</button>
+      </div>
+      <div id="themes-pick">
+        <p class="hint">Choose what the call is about: Dialog loads the documents connected to this topic. A topic is connected only once.</p>
+        <div id="themes-list" class="themes-list"></div>
+        <button type="button" id="btn-theme-new" class="theme-new">+ New topic</button>
+      </div>
+      <form id="theme-form" hidden>
+        <h3 id="theme-form-title">New topic</h3>
+        <label>Name <input name="nom" required maxlength="60" placeholder="Interview, Seed round, GDPR…" autocomplete="off" /></label>
+        <div class="field">
+          <span class="field-label">Documents for the call</span>
+          <div id="src-list" class="src-list"></div>
+          <div class="src-add">
+            <button type="button" id="btn-src-add" class="src-add-btn" aria-haspopup="menu" aria-expanded="false"><span aria-hidden="true">+</span> Add</button>
+            <div id="src-menu" class="src-menu" role="menu" hidden>
+              <button type="button" role="menuitem" data-src="fichiers">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                <span><b>Add files</b><small>PDF, Word, Excel, PowerPoint, text</small></span>
+              </button>
+              <button type="button" role="menuitem" data-src="dossier">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span><b>Add a folder</b><small>From this Mac, Dropbox or Google Drive</small></span>
+              </button>
+              <button type="button" role="menuitem" data-src="lien">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+                <span><b>Paste a shared link</b><small>Dropbox or Google Drive, without their app</small></span>
+              </button>
+            </div>
+            <span id="src-busy" class="src-busy" hidden>Choose in the Finder window…</span>
+          </div>
+          <div id="src-link" class="src-link" hidden>
+            <input id="src-link-input" type="url" spellcheck="false" autocomplete="off" placeholder="https://www.dropbox.com/scl/fo/…  or  https://drive.google.com/…" />
+            <button type="button" id="src-link-ok">Add</button>
+          </div>
+          <p class="hint">A folder is read again each time you choose the topic: what you add to it in Dropbox or Google Drive is taken into account. Anyone who gets a shared link can read it.</p>
+        </div>
+        <label>Internal notes (optional)
+          <textarea name="contexte" rows="4" placeholder="What you want in front of you during the call, and what Claude should know: your company, the other person, the goal, key points, tone. Your role (recruiter, candidate, founder, VC…) is chosen at the top of the screen."></textarea>
+        </label>
+        <label>Names to recognise well (optional)
+          <input name="termes" placeholder="names, products, acronyms, separated by commas" autocomplete="off" />
+        </label>
+        <div id="theme-form-error" class="form-error" role="alert"></div>
+        <menu>
+          <button type="button" data-cancel>Cancel</button>
+          <button type="submit" class="primary" id="theme-save">Save and use</button>
+        </menu>
+      </form>
+      <div id="cards-panel" hidden>
+        <div class="cards-panel-head">
+          <button type="button" data-back>← Topics</button>
+          <h3 id="cards-title">Cards</h3>
+          <button type="button" class="primary" id="btn-generate">Generate cards</button>
+        </div>
+        <p id="cards-status" class="cards-status"></p>
+        <div id="fiche-list" class="fiche-list"></div>
+      </div>
+    </dialog>
+
+    <dialog id="role-dialog" class="role-dialog">
+      <form method="dialog" id="role-form">
+        <div class="themes-head">
+          <h2>Your role in the call</h2>
+          <button type="button" class="icon" data-close title="Close">✕</button>
+        </div>
+        <p class="hint">Kept for the topic <b id="role-theme-name">…</b>. Dialog adapts the answers to say and the questions to ask.</p>
+        <div id="role-options" class="role-options" role="radiogroup" aria-label="Role"></div>
+        <label>Details (optional)
+          <textarea id="role-precision" rows="3" maxlength="1000" placeholder="E.g. I'm hiring a senior developer for the payments team; or: I'm raising a €3M seed round for…"></textarea>
+        </label>
+        <div id="role-error" class="form-error" role="alert"></div>
+        <menu>
+          <button value="cancel" formnovalidate>Cancel</button>
+          <button type="submit" class="primary" id="role-save">Save</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script type="module" src="/build/app.js"></script>
+  </body>
+</html>
