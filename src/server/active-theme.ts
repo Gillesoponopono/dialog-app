@@ -10,6 +10,7 @@ import { collectTheme, getTheme, linksCached, markUsed, ThemeError, writeRole, t
 import { fetchWithChrome, forgetPrivate, type ChromeFetchOpts } from './docs/google-shortcuts.ts';
 import { makeDigests, missingDigests, needsDigest, type DigestRun, type Summarizer } from './ai/digests.ts';
 import { PassageIndex } from './ai/passages.ts';
+import { NOTES_HEAD_CHARS, splitLongNotes } from './notes.ts';
 import type { ServerMsg } from '../shared/protocol.ts';
 import { roleLabel, rolePrompt, type RoleChoice } from '../shared/roles.ts';
 
@@ -153,7 +154,7 @@ export class ThemeRuntime {
     this.shared.themeStep = null; // l'avancement d'un chargement précédent ne compte plus
     this.notify();
     try {
-      const collected = await collectTheme(theme, { refresh, log: this.log });
+      const collected = this.prepare(await collectTheme(theme, { refresh, log: this.log }));
       // Synthèses des longs documents : rédigées maintenant (« Loading… summarizing 3/15 »), ou,
       // au démarrage du serveur, en arrière-plan (le sujet est utilisable tout de suite).
       const later = opts.digests === 'later' && this.digestsOn() && missingDigests(collected.docs).length > 0;
@@ -178,6 +179,11 @@ export class ThemeRuntime {
 
   private digestsOn(): boolean {
     return !!this.summarizer || (config.digests.enabled && config.ai.enabled && !!config.ai.apiKey);
+  }
+
+  /** Notes internes longues : traitées comme un long document (sans synthèses, elles restent entières). */
+  private prepare(loaded: LoadedTheme): LoadedTheme {
+    return this.digestsOn() ? splitLongNotes(loaded) : loaded;
   }
 
   /** Synthèses des longs documents (celles déjà faites, plus les manquantes sauf si `cachedOnly`). */
@@ -232,7 +238,7 @@ export class ThemeRuntime {
       // Après les synthèses du démarrage : sinon les mêmes documents seraient résumés deux fois.
       .then(async (collected) => {
         await this.digesting;
-        return this.addDigests(collected, gen);
+        return this.addDigests(this.prepare(collected), gen);
       })
       .then(({ loaded, run }) => {
         if (gen !== this.gen) return;
@@ -349,7 +355,7 @@ export class ThemeRuntime {
       docs: docs.length,
       tokens: built.tokens,
       report,
-      contexte: context.slice(0, 8000),
+      contexte: context.slice(0, NOTES_HEAD_CHARS + 200), // avec le renvoi vers le document des notes
       documents: docs.slice(0, 300).map((d) => d.name),
       google: built.loaded.google.map((g) => g.name),
       summaries: Object.keys(built.loaded.digests ?? {}),

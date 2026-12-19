@@ -75,15 +75,20 @@ function sendJson(res: http.ServerResponse, status: number, body: unknown): void
   res.end(JSON.stringify(body));
 }
 
+/** Assez pour 100 000 mots de notes internes, accents et échappements JSON compris. */
+const MAX_BODY_BYTES = 4 * 1024 * 1024;
+
 function readJson(req: http.IncomingMessage): Promise<unknown> {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks: Buffer[] = [];
     req.on('data', (c: Buffer) => {
       size += c.length;
-      if (size > 64 * 1024) {
-        reject(new ThemeError('Request too large.', 413));
-        req.destroy();
+      // Trop gros : la suite est lue sans être gardée. Couper la connexion empêcherait la réponse
+      // d'arriver, et la page croirait que Dialog ne tourne plus.
+      if (size > MAX_BODY_BYTES) {
+        chunks.length = 0;
+        reject(new ThemeError('Too much text to save at once.', 413));
       } else chunks.push(c);
     });
     req.on('end', () => {

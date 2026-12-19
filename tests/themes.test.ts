@@ -31,6 +31,9 @@ test('saisie vérifiée : nom obligatoire, liens Dropbox / Google / dossier loca
   assert.throws(() => T.createTheme({ nom: ' ', liens: [] }), /name/);
   assert.throws(() => T.createTheme({ nom: 'X', liens: ['https://example.com/docs'] }), /Dropbox and Google Drive/);
   assert.throws(() => T.createTheme({ nom: 'X', liens: ['~/dossier-qui-nexiste-pas-42'] }), /not found/);
+  // Notes internes : 100 000 mots au plus (des mots, pas des caractères).
+  assert.equal(T.validateInput({ nom: 'X', contexte: 'négociation '.repeat(100_000) }).contexte.length, 12 * 100_000 - 1);
+  assert.throws(() => T.validateInput({ nom: 'X', contexte: 'mot '.repeat(100_001) }), /100,001 words, 100,000 at most/);
 });
 
 test('créer, lire, modifier et supprimer un thème', async () => {

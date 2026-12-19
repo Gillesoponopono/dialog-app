@@ -12,6 +12,6 @@ export async function request(url: string, init?: RequestInit): Promise<Response
   try {
     return await fetch(url, init);
   } catch {
-    throw new OfflineError(); // fetch n'échoue que si le serveur est injoignable (une erreur HTTP répond)
+    throw new OfflineError(); // serveur injoignable ; une erreur HTTP, elle, a une réponse
   }
 }

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PATHS } from './config.ts';
+import { countWords, MAX_NOTES_WORDS } from './notes.ts';
 import { countDocs, loadDossier, loadContext, MAX_DOCS_PER_FOLDER, type DossierDoc } from './dossier.ts';
 import type { GoogleShortcut } from './docs/google-shortcuts.ts';
 import { syncLinks, readLinkFile, checkLink, describeLink, linksCached, localPath, type LinkInfo, type LinkKind } from './docs/links.ts';
@@ -200,7 +201,11 @@ export function validateInput(raw: unknown): ThemeInput {
   if (errors.length) throw new ThemeError(errors.join(' · '));
 
   const contexte = typeof r.contexte === 'string' ? r.contexte.replace(/\r\n/g, '\n').trim() : '';
-  if (contexte.length > 20_000) throw new ThemeError('Context is too long (20,000 characters at most).');
+  const words = countWords(contexte);
+  if (words > MAX_NOTES_WORDS) {
+    const n = (x: number) => x.toLocaleString('en-US');
+    throw new ThemeError(`Internal notes are too long: ${n(words)} words, ${n(MAX_NOTES_WORDS)} at most. Put the rest in a file and add it to the documents.`);
+  }
 
   const rawTerms = Array.isArray(r.termes) ? r.termes : typeof r.termes === 'string' ? r.termes.split(/[,;\n]/) : [];
   const termes = [...new Set(rawTerms.map(str).filter(Boolean))].map((t) => t.slice(0, 60)).slice(0, 100);

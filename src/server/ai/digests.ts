@@ -11,7 +11,8 @@ import { estimateTokens, type DossierDoc } from '../dossier.ts';
 // document : elle n'est refaite que si le document change. Le prompt des suggestions contient la
 // synthèse à la place du texte complet ; les détails viennent des extraits (passages.ts).
 //
-// Les synthèses ne dépendent pas des notes du sujet : modifier les notes ne les refait pas.
+// Les synthèses des documents ne dépendent pas des notes du sujet : modifier les notes ne les refait
+// pas. Des notes très longues sont elles-mêmes un document à synthétiser (voir notes.ts).
 
 const DIGEST_VERSION = 1;
 

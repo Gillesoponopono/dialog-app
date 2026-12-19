@@ -17,6 +17,7 @@ const D = await import('../src/server/ai/digests.ts');
 const { PassageIndex, chunkText } = await import('../src/server/ai/passages.ts');
 const { buildSystemPrompt, buildUserMessage } = await import('../src/server/ai/prompt.ts');
 const { estimateTokens } = await import('../src/server/dossier.ts');
+const { countWords } = await import('../src/server/notes.ts');
 const { createApp } = await import('../src/server/app.ts');
 
 after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -191,5 +192,53 @@ test('sujet : longs documents résumés au chargement, synthèse lisible dans la
     assert.equal(calls.length, 2);
   } finally {
     await app2.close();
+  }
+});
+
+test('notes internes de 100 000 mots : début en entier, éléments clés, passages ; notes courtes inchangées', async () => {
+  const filler = (i: number) => `Paragraphe ${i} : compte rendu ordinaire de la réunion hebdomadaire avec les équipes du projet.`; // 15 mots
+  const paragraphs = Array.from({ length: 6_600 }, (_, i) => filler(i));
+  paragraphs[0] = 'Objectif : signer avec Hexalis avant la fin du trimestre.';
+  paragraphs[4_000] = 'Clause de réversibilité : Norvane restitue les archives sous 45 jours ouvrés.';
+  const notes = paragraphs.join('\n\n');
+  const words = countWords(notes);
+  assert.ok(words > 95_000 && words <= 100_000, `${words} mots`);
+
+  const calls: string[] = [];
+  const app = await createApp({ port: 0, quiet: true, summarizer: fakeSummarizer(calls) });
+  try {
+    const p = app.port;
+    const created = await request(p, 'POST', '/api/themes?background=1', { nom: 'Longues notes', liens: [], contexte: notes });
+    assert.equal(created.status, 201);
+    await until(() => app.shared.theme?.id === 'longues-notes');
+    const t = app.shared.theme!;
+    assert.deepEqual(calls, ['Internal notes']);
+    assert.deepEqual(t.documents, ['Internal notes']);
+    assert.deepEqual(t.summaries, ['Internal notes']);
+    assert.ok(t.tokens < 15_000, `prompt ~${t.tokens} jetons`); // en entier : plus de 280 000
+    assert.match(t.contexte, /^Objectif : signer avec Hexalis/);
+    assert.match(t.contexte, /the full text is the document “Internal notes”, internal too\]$/);
+    const hit = app.shared.passages!.search('Et pour la réversibilité, les archives sont restituées quand ?')[0];
+    assert.match(hit.text, /45 jours ouvrés/); // un détail du milieu des notes remonte
+    const doc = await request(p, 'GET', '/api/themes/longues-notes/documents/0');
+    assert.equal(doc.json.text, notes); // rien de perdu
+    const list = await request(p, 'GET', '/api/themes');
+    assert.equal(list.json.themes.find((x: any) => x.id === 'longues-notes').contexte, notes);
+
+    // Notes courtes : envoyées en entier, aucun document ajouté, aucune synthèse.
+    const short = 'Objectif : signer. '.repeat(1_000).trim();
+    assert.ok(short.length <= 20_000);
+    await request(p, 'PUT', '/api/themes/longues-notes', { nom: 'Longues notes', liens: [], contexte: short });
+    await until(() => app.shared.theme?.contexte === short);
+    assert.equal(app.shared.theme?.contexte, short);
+    assert.deepEqual(app.shared.theme?.documents, []);
+    assert.equal(calls.length, 1);
+
+    // Trop de texte : une vraie réponse, pas une connexion coupée.
+    const huge = await request(p, 'PUT', '/api/themes/longues-notes', { nom: 'Longues notes', liens: [], contexte: 'x'.repeat(5 * 1024 * 1024) });
+    assert.equal(huge.status, 413);
+    assert.match(huge.json.erreur, /Too much text/);
+  } finally {
+    await app.close();
   }
 });
