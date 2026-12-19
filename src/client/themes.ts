@@ -1,4 +1,5 @@
 import type { StatusPayload } from '../shared/protocol.ts';
+import { OfflineError, request } from './net.ts';
 
 // Choix du thème de la conversation (« Entretien », « RGPD »…) : chaque thème a ses dossiers
 // Dropbox / Google Drive / locaux, connectés une seule fois, puis rechoisis avant chaque appel.
@@ -105,6 +106,7 @@ let cardsView: CardsView | null = null; // fiches affichées (panneau de relectu
 let ticker: number | undefined;
 let sources: ThemeSource[] = []; // documents du thème en cours de création ou de modification
 let picking = false; // fenêtre du Finder ouverte
+let offline = false; // le formulaire affiche que Dialog ne tourne plus
 
 const KIND_LABEL = { dropbox: 'Dropbox', google: 'Google Drive', local: 'Mac folder' } as const;
 
@@ -141,7 +143,7 @@ function sourcesLine(t: ThemeView): string {
 
 async function api(method: string, url: string, body?: unknown): Promise<ListResponse> {
   if (body === undefined && method !== 'GET') body = {}; // le serveur exige du JSON pour toute modification
-  const res = await fetch(url, {
+  const res = await request(url, {
     method,
     headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -213,7 +215,7 @@ async function run<T>(id: string | null, fn: () => Promise<T>): Promise<T | unde
   try {
     return await fn();
   } catch (err) {
-    if (!el.form.hidden) el.formError.textContent = (err as Error).message;
+    if (!el.form.hidden) showFormError(err);
     else notify((err as Error).message, true);
     return undefined;
   } finally {
@@ -221,6 +223,20 @@ async function run<T>(id: string | null, fn: () => Promise<T>): Promise<T | unde
     pendingId = null;
     render();
   }
+}
+
+function showFormError(err: unknown): void {
+  offline = err instanceof OfflineError;
+  el.formError.textContent = offline
+    ? 'Dialog is not running, so nothing was saved yet. Keep this page open: your changes are still here. Start Dialog again (npm start in its folder), then click again.'
+    : (err as Error).message;
+}
+
+/** Le serveur répond de nouveau : le formulaire resté ouvert peut être enregistré. */
+export function serverBack(): void {
+  if (!offline) return;
+  offline = false;
+  if (!el.form.hidden && el.formError.textContent) el.formError.textContent = `Dialog is running again. Your changes are still here: click ${el.save.textContent}.`;
 }
 
 export async function openThemes(): Promise<void> {
@@ -366,7 +382,7 @@ function addSources(list: ThemeSource[]): void {
 }
 
 async function postSources(url: string, body: unknown): Promise<ThemeSource[]> {
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const res = await request(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const data = (await res.json().catch(() => ({}))) as { sources?: ThemeSource[]; erreur?: string };
   if (!res.ok) throw Object.assign(new Error(data.erreur || `Error ${res.status}`), { status: res.status });
   return data.sources ?? [];
@@ -391,7 +407,7 @@ async function choose(type: 'fichiers' | 'dossier'): Promise<void> {
     const nom = (el.form.elements as unknown as Record<string, HTMLInputElement>).nom.value;
     addSources(await postSources('/api/sources/choisir', { type, theme: nom }));
   } catch (err) {
-    el.formError.textContent = (err as Error).message;
+    showFormError(err);
     if ((err as { status?: number }).status === 501) showLinkField(); // pas de Finder : chemin ou lien à coller
   } finally {
     setPicking(false);
@@ -418,7 +434,7 @@ async function addLink(): Promise<void> {
     el.srcLinkInput.value = '';
     el.srcLink.hidden = true;
   } catch (err) {
-    el.formError.textContent = (err as Error).message;
+    showFormError(err);
   } finally {
     el.srcLinkOk.disabled = false;
   }
@@ -482,7 +498,7 @@ const usd = (x: number) => `$${x < 0.1 ? x.toFixed(2) : (Math.ceil(x * 20) / 20)
 
 async function showCards(id: string): Promise<void> {
   try {
-    const res = await fetch(`/api/themes/${encodeURIComponent(id)}/fiches`);
+    const res = await request(`/api/themes/${encodeURIComponent(id)}/fiches`);
     const data = (await res.json()) as CardsView & { erreur?: string };
     if (!res.ok) throw new Error(data.erreur || `Error ${res.status}`);
     cardsView = data;
@@ -557,7 +573,7 @@ el.generate.onclick = async () => {
   );
   if (!ok) return;
   try {
-    const res = await fetch(`/api/themes/${encodeURIComponent(v.id)}/fiches`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const res = await request(`/api/themes/${encodeURIComponent(v.id)}/fiches`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     const data = (await res.json()) as CardsView & { erreur?: string };
     if (!res.ok) throw new Error(data.erreur || `Error ${res.status}`);
     cardsView = data;
@@ -576,7 +592,7 @@ el.ficheList.addEventListener('click', async (e) => {
   const cardId = b.dataset.remove!;
   if (!confirm(`Remove the card “${cardId}”?`)) return;
   try {
-    const res = await fetch(`/api/themes/${encodeURIComponent(v.id)}/fiches/${encodeURIComponent(cardId)}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const res = await request(`/api/themes/${encodeURIComponent(v.id)}/fiches/${encodeURIComponent(cardId)}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     const data = (await res.json()) as CardsView & { erreur?: string };
     if (!res.ok) throw new Error(data.erreur || `Error ${res.status}`);
     cardsView = data;

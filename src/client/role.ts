@@ -1,5 +1,6 @@
 import type { StatusPayload } from '../shared/protocol.ts';
 import { ROLES, ROLE_IDS } from '../shared/roles.ts';
+import { request } from './net.ts';
 
 // Rôle de l'utilisateur dans l'appel : bouton « Rôle » en haut de l'écran et petite fenêtre de
 // choix. Le rôle est retenu pour le thème actif ; changeable hors appel seulement.
@@ -69,7 +70,7 @@ el.form.addEventListener('submit', async (e) => {
   el.save.disabled = true;
   el.error.textContent = '';
   try {
-    const res = await fetch(`/api/themes/${encodeURIComponent(t.id)}/role`, {
+    const res = await request(`/api/themes/${encodeURIComponent(t.id)}/role`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, precision: el.precision.value }),

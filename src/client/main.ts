@@ -13,8 +13,9 @@ import {
 import { questionAsked } from '../shared/question-match.ts';
 import { parseSuggestion } from '../shared/suggestion-format.ts';
 import { AudioCapture } from './audio.ts';
+import { request } from './net.ts';
 import { applyRoleStatus, openRole } from './role.ts';
-import { applyThemeStatus, editTheme, openThemes } from './themes.ts';
+import { applyThemeStatus, editTheme, openThemes, serverBack } from './themes.ts';
 
 // ------------------------------------------------------------------ utilitaires
 
@@ -80,7 +81,10 @@ let status: StatusPayload | null = null;
 function connect(): void {
   ws = new WebSocket(`ws://${location.host}/ws`);
   ws.binaryType = 'arraybuffer';
-  ws.onopen = () => send({ type: 'hello' });
+  ws.onopen = () => {
+    send({ type: 'hello' });
+    serverBack();
+  };
   ws.onmessage = (e) => onServer(JSON.parse(e.data as string) as ServerMsg);
   ws.onclose = () => {
     setLive('off', 'Server disconnected');
@@ -367,7 +371,7 @@ async function getGoogleDocs(): Promise<void> {
   renderWarnings(status!);
   toast('Chrome opens each Google file to download it with your Google account (the tabs close by themselves). If Google asks you to sign in, do it in that tab. Dialog waits up to 3 minutes.');
   try {
-    const res = await fetch(`/api/themes/${encodeURIComponent(t.id)}/google`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const res = await request(`/api/themes/${encodeURIComponent(t.id)}/google`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     const r = (await res.json().catch(() => ({}))) as { got?: string[]; missing?: string[]; erreur?: string };
     if (!res.ok) throw new Error(r.erreur || `Error ${res.status}`);
     const got = r.got?.length ?? 0;
@@ -756,7 +760,7 @@ async function openDoc(n: number): Promise<void> {
   el.docFullLabel.hidden = true;
   el.docReader.parentElement!.scrollTop = 0;
   try {
-    const res = await fetch(`/api/themes/${encodeURIComponent(t.id)}/documents/${n}`);
+    const res = await request(`/api/themes/${encodeURIComponent(t.id)}/documents/${n}`);
     const body = (await res.json()) as { name?: string; text?: string; digest?: string; erreur?: string };
     if (seq !== docSeq) return;
     if (!res.ok) throw new Error(body.erreur ?? `Error ${res.status}`);
@@ -1066,7 +1070,7 @@ function hideNotice(): void {
 
 el.noticeOpen.onclick = async () => {
   try {
-    const res = await fetch('/api/sessions/ouvrir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dossier: savedDir }) });
+    const res = await request('/api/sessions/ouvrir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dossier: savedDir }) });
     if (!res.ok) throw new Error(((await res.json().catch(() => ({}))) as { erreur?: string }).erreur ?? `Error ${res.status}`);
   } catch (err) {
     toast((err as Error).message, true);

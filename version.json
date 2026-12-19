@@ -1,8 +1,13 @@
 {
-  "release": 1,
-  "date": "2026-12-14",
+  "release": 2,
+  "date": "2026-12-18",
   "repo": "Gillesoponopono/dialog-app",
   "history": [
+    {
+      "release": 2,
+      "date": "2026-12-18",
+      "notes": "If Dialog stops, the page now says so instead of “Failed to fetch”, and an open topic form keeps your changes until you can save again."
+    },
     {
       "release": 1,
       "date": "2026-12-14",
@@ -12,8 +17,8 @@
   "files": {
     ".env.example": "a2ee709f20704a006ea08a939a0f4df25ab0a776",
     ".gitignore": "a21e5175e9cc01b9d8efb1868f1caaa7b1fb0e76",
-    "README.en.md": "96ca2685aa766b42045c6e7c60ab29c0aaba421f",
-    "README.md": "046c748df7e31a0c82cd3f1159e7072a3c8f21bb",
+    "README.en.md": "3c4d36f3024aa5cce25fdd1a421f5682817985ae",
+    "README.md": "721434420ec62a65461983d48b3bd688654da3d1",
     "package-lock.json": "b7d4d78bcf423f1675dd3ca186b23466486ad5e2",
     "package.json": "6d510af06a795a718bfec42e7dbb4539a5a29294",
     "prep/arguments.yaml": "ab48e543ac645f528812bf93e1b48dbcc9a39b24",
@@ -40,9 +45,10 @@
     "scripts/update.mjs": "db64b9f2ad372da668310a50ec1e0257a60b8e03",
     "scripts/whisper-setup.sh": "6144af294bac0eeaa8a9488cb52a1ffb7ed8635c",
     "src/client/audio.ts": "2fb1c97067cf93e731d03b5c1f80359b60908d69",
-    "src/client/main.ts": "c1034bf8455ae3b231172d10512efd8a0723a636",
-    "src/client/role.ts": "92102d2fa72cccacc3db67147efc8992d1f305aa",
-    "src/client/themes.ts": "5f159fcdb9406a3026f82146a103a44fce29b14c",
+    "src/client/main.ts": "f64aab382b8f586ee18de7051aa14326ee420606",
+    "src/client/net.ts": "666d12abaf9833324e7325a49297a78b9661ebfa",
+    "src/client/role.ts": "abc17bf04679ccf92de53804702c5c9ee8492bee",
+    "src/client/themes.ts": "e96748af81e16c7bd405bd52147dda5c68861489",
     "src/client/worklet.ts": "331f1f22f003a390bad85e7d6c9f3a7aba9ae272",
     "src/server/active-theme.ts": "3f0b7205cc0c2f5fd1a710f6be5de4e213db1e68",
     "src/server/ai/claude.ts": "1d458232574f9ac4cbd9e8eb2d80c4109b807fd4",
